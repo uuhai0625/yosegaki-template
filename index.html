@@ -856,13 +856,13 @@
       if (pro.contains(els[i]) || !els[i].offsetParent) continue;
       var tx = els[i].textContent;
       // 「保存しました。…ください」のような成功の案内は失敗に数えない(2026-12-02、成功時に案内が出ていなかった)
-      if (/できません|できませんでした|失敗|エラー/.test(tx) || (/ください|ありません/.test(tx) && !/しました|完了/.test(tx))) return true;
+      if (/できません|ませんでした|失敗|エラー/.test(tx) || (/ください|ありません/.test(tx) && !/ました|完了/.test(tx))) return true;
     }
     return false;
   }
   function proVisible() {
     var r = pro.getBoundingClientRect();
-    return r.top < innerHeight && r.bottom > 0;
+    return r.top < innerHeight * 0.8 && r.bottom > 0; // 下に少しかかるだけなら「見えていない」とみなす(2026-12-17)
   }
   function show(trigger) {
     if (!pc || blocked() || (trigger === "action" && failed()) || proVisible()) return;
